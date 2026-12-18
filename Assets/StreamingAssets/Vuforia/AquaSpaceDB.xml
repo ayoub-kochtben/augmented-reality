@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="mars" size="0.100000 0.118851" />
+    <ImageTarget name="neptune" size="0.100000 0.118851" />
+    <ImageTarget name="uranus" size="0.100000 0.118851" />
+    <ImageTarget name="mercury" size="0.100000 0.118851" />
+    <ImageTarget name="venus" size="1.000000 1.188514" />
+    <ImageTarget name="jupiter" size="0.100000 0.118851" />
+    <ImageTarget name="earth" size="0.100000 0.118851" />
+    <ImageTarget name="saturn" size="0.100000 0.071387" />
+  </Tracking>
+</QCARConfig>
