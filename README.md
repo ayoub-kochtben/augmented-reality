@@ -1,61 +1,91 @@
-# 🪐 SpaceAR - Solar System Education
+# 🪐 Aqua Space AR — Solar System in Augmented Reality
 
-Created by: **Marcellus Geraldio Florenta (2702262816)**
-<br>
-BINUS University - Computer Science
+An educational **Augmented Reality** app built with **Unity 6** and **Vuforia Engine**.
+Point your camera at a planet card and a rotating **3D model** of that planet appears on top of it, together with an interactive information panel (description, diameter, temperature, rotation period, main moon) and a narrated audio clip.
 
----
+## 🎬 3D Demo
 
-## 📖 Project Description
+[![Aqua Space AR demo](docs/demo-preview.gif)](docs/demo.mp4)
 
-**SpaceAR** is an educational application based on *Augmented Reality* (AR), built using **Unity** and **Vuforia**. This application allows users to scan 8 physical planet cards (from Mercury to Pluto) using their smartphone's camera.
+▶️ **[Watch the full demo video (2 min)](docs/demo.mp4)**
 
-Once a card is detected, the application will spawn a 3D model of the corresponding planet on top of the card, complete with an educational information panel displaying interesting facts.
+<p align="center">
+  <img src="docs/thumb.jpg" alt="Planet information panel for Earth" width="720">
+</p>
 
-## 🎯 Project Objective
+## ✨ Features
 
-This project was created to understand and implement:
-* The fundamental concepts of Augmented Reality (AR) using Image Targets.
-* Interactive 3D mobile application development using the Unity Engine.
-* C# scripting logic for manipulating Game Objects and UI elements.
+- **Image Target recognition** — 8 planet cards (Mercury → Neptune) detected with Vuforia.
+- **3D planet models** spawned on the detected card, **auto‑rotating** on their axis.
+- **Planet name overlay** shown at the top of the screen while a card is tracked.
+- **Toggleable detail panel** — one button shows/hides the description, diameter, surface temperature, rotation period, main moon and a 2D picture of the planet.
+- **Per‑planet audio** — the narration for the current planet plays when the panel opens and stops when it closes.
+- **Smart reset** — switching to another card hides the panel and stops the previous sound automatically.
 
-## ✨ Key Features
+## 🛠️ Tech Stack
 
-* **Image Recognition:** Scans 8 different planet cards as Image Targets.
-* **3D Model Spawning:** Renders a low-poly 3D model of the corresponding planet on top of the card.
-* **Automatic Planet Rotation:** Each planet model automatically rotates on its axis using a C# script.
-* **Dynamic Information Panel:** A UI Canvas appears displaying the name, 2D image, description, and unique facts of the detected planet.
+| Component | Version |
+|-----------|---------|
+| Unity Editor | `6000.0.38f1` (Unity 6) |
+| Vuforia Engine | `11.4.4` |
+| Language | C# |
+| UI | Unity UI (uGUI) |
+| Target platforms | Android / iOS (webcam in the Editor) |
 
-## 🌌 List of Planets (Image Targets)
+## 🧠 How It Works
 
-<img width="1329" height="190" alt="image" src="https://github.com/user-attachments/assets/858c8500-ef9e-4f94-8a65-c03935e410bc" />
+```
+ARCamera (Vuforia)
+   └── ImageTarget × 8  ──(on found / lost)──►  KangAtur  (AturDeskripsiPlanet.cs)
+          └── Planet prefab                       ├── SetMarkerOn / SetMarkerOff (index)
+               ├── Planet.cs  (data)              ├── SetPlanet(gameObject)
+               └── Rotate.cs  (spin)              └── updates Canvas UI + AudioSource
+```
 
-This application can recognize the following 9 Image Targets:
-1.  Mercury
-2.  Venus
-3.  Earth
-4.  Mars
-5.  Jupiter
-6.  Saturn
-7.  Uranus
-8.  Neptune
+| Script | Role |
+|--------|------|
+| [`AturDeskripsiPlanet.cs`](Assets/Scripts/AturDeskripsiPlanet.cs) | Central manager: tracks visible markers and the current planet, fills the UI texts/image and toggles the panel + sound (`TombolTutup()` button handler). |
+| [`Planet.cs`](Assets/Scripts/Planet.cs) | Data component on each planet prefab: name, description, diameter, temperature, rotation, moons, 2D sprite and audio clip. |
+| [`Rotate.cs`](Assets/Scripts/Rotate.cs) | Continuously rotates a model around a configurable axis and speed; can be paused or changed at runtime. |
 
-## ⚙️ Project Architecture
+Vuforia target databases live in `Assets/StreamingAssets/Vuforia/` (`AquaSpaceDB`, `Planetaqua`).
 
-* **Unity Engine:** Used as the primary engine for 3D and AR development.
-* **Vuforia Engine:** The library used for Augmented Reality functionality, specifically Image Target Recognition.
-* **Main Scene (SampleScene):** Contains the `ARCamera`, 8 `ImageTarget` Game Objects, prefabs for the 8 planets, and a single `Canvas` for the UI.
-* **Planet Rotation Script (C#):** A simple C# script attached to each planet prefab to make it rotate constantly.
-* **Manager Script (`KangAtur.cs`):** A centralized C# script placed on the `KangAtur` Game Object. This script is solely responsible for:
-    * Detecting which Image Target is currently active.
-    * Managing the UI Canvas (activating/deactivating the panel).
-    * Populating the correct data (name, description, facts) into the UI elements (Text, Image) based on the detected planet.
+## 📁 Project Structure
 
-## 🧠 Technical Concepts Used
+```
+Assets/
+├── 3D Planets/                  # 3D planet models & materials
+├── Aqua (2)/                    # Planet card images (Image Targets)
+├── planets/                     # 2D planet pictures for the UI panel
+├── sons/                        # Planet narration audio clips
+├── Scripts/                     # C# scripts
+├── UI/, Fonts/                  # UI sprites and fonts
+├── StreamingAssets/Vuforia/     # Vuforia target databases
+└── unity-realityaugmenté.unity  # Main AR scene
+docs/                            # Demo video, GIF and screenshot
+```
 
-* **Augmented Reality (AR):** Merging 3D digital objects with the real-world environment.
-* **Image Target Recognition:** Using 2D images (cards) as markers to trigger AR content.
-* **C# Scripting (OOP):** Using the C# language for all application logic, object rotation, and UI management.
-* **UI Management (Unity UI):** Controlling and manipulating Canvas elements (Text, Image, Panel) via scripts.
-* **Prefab Management:** Using prefabs for each planet for easy management and spawning.
+## 🚀 Getting Started
 
+1. **Clone** the repository
+   ```bash
+   git clone https://github.com/ayoub-kochtben/augmented-reality.git
+   ```
+2. **Add Vuforia Engine** — the package archive is not versioned (too large).
+   Download `com.ptc.vuforia.engine-11.4.4.tgz` from the [Vuforia Developer Portal](https://developer.vuforia.com/downloads/sdk) and place it in the `Packages/` folder.
+3. Open the project in **Unity Hub** with Unity **6000.0.38f1**.
+4. Set your **Vuforia license key**: `Window ▸ Vuforia Configuration ▸ App License Key`.
+5. Open the scene `Assets/unity-realityaugmenté.unity` and press **Play** (uses your webcam), or build for Android/iOS from `File ▸ Build Profiles`.
+6. Print or display the planet cards from `Assets/Aqua (2)/` and point the camera at them.
+
+## 🎯 Learning Objectives
+
+- Fundamentals of marker‑based AR with Vuforia **Image Targets**.
+- Building an interactive 3D mobile experience in Unity.
+- C# scripting for GameObject manipulation, UI management and audio.
+
+## 🙏 Credits
+
+- [Vuforia Engine](https://developer.vuforia.com/) by PTC — AR tracking and sample resources.
+- *JazzCreate Bubble* font by JazzCreates.
+- Planet audio narrations belong to their respective owners and are used for educational purposes only.
