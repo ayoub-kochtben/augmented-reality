@@ -6,7 +6,7 @@ Point your camera at a planet card and a rotating **3D model** of that planet ap
 ## 🎬 3D Demo
 
 https://github.com/user-attachments/assets/ac3e35d2-a15c-4367-bfac-22726f13f2d4
-
+.
 ## ✨ Features
 
 - **Image Target recognition** — 8 planet cards (Mercury → Neptune) detected with Vuforia.
