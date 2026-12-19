@@ -5,13 +5,7 @@ Point your camera at a planet card and a rotating **3D model** of that planet ap
 
 ## 🎬 3D Demo
 
-[![Aqua Space AR demo](docs/demo-preview.gif)](docs/demo.mp4)
-
-▶️ **[Watch the full demo video (2 min)](docs/demo.mp4)**
-
-<p align="center">
-  <img src="docs/thumb.jpg" alt="Planet information panel for Earth" width="720">
-</p>
+https://github.com/user-attachments/assets/ac3e35d2-a15c-4367-bfac-22726f13f2d4
 
 ## ✨ Features
 
@@ -62,7 +56,6 @@ Assets/
 ├── UI/, Fonts/                  # UI sprites and fonts
 ├── StreamingAssets/Vuforia/     # Vuforia target databases
 └── unity-realityaugmenté.unity  # Main AR scene
-docs/                            # Demo video, GIF and screenshot
 ```
 
 ## 🚀 Getting Started
